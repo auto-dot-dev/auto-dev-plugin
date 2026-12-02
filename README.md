@@ -1,13 +1,14 @@
 # Auto.dev
 
 Ask Claude about any vehicle and get answers from live Auto.dev data. Decode a VIN, search cars
-for sale, and pull photos, specifications, recalls, payment and interest-rate estimates, taxes
-and fees, and total cost of ownership, without leaving the conversation.
+for sale, and pull photos, specifications, recalls, vehicle values, payment and interest-rate
+estimates, taxes and fees, total cost of ownership, manufacturer incentives, and dealer details,
+without leaving the conversation.
 
 ## What's inside
 
 - **The Auto.dev connector**, the hosted MCP server at `https://mcp.auto.dev/mcp`. It gives
-  Claude 14 read-only tools. None of them changes your data.
+  Claude 17 read-only tools. None of them changes your data.
 - **The `vehicle-data` skill**, which tells Claude which tool answers which question, how to
   check a VIN before calling a tool, and how to explain plan limits.
 
@@ -23,8 +24,8 @@ and fees, and total cost of ownership, without leaving the conversation.
 ## Plans and usage
 
 VIN decode, listings, and photos work on every plan, including Free. Specs, build data, recalls,
-payments, interest rates, and cost of ownership need Growth. Open recalls, plate-to-VIN, and
-taxes and fees need Scale. Every tool call is an Auto.dev API request: it counts toward the
+payments, interest rates, cost of ownership, vehicle values, and dealer search need Growth. Open
+recalls, plate-to-VIN, taxes and fees, and manufacturer incentives need Scale. Every tool call is an Auto.dev API request: it counts toward the
 Free plan's 1,000 included calls, or is billed at your plan's per-call data rate on Growth and
 Scale. One "everything about this car" request can make several calls. See
 [pricing](https://www.auto.dev/pricing).

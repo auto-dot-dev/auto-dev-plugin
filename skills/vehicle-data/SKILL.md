@@ -1,6 +1,6 @@
 ---
 name: vehicle-data
-description: Look up vehicle data with the Auto.dev connector. Use when the user gives a VIN or a license plate, asks about a specific car's specs, trim, photos, recalls, payments, interest rate, taxes and fees, or cost of ownership, or wants to find cars for sale by make, model, year, price, mileage, state, or ZIP code.
+description: Look up vehicle data with the Auto.dev connector. Use when the user gives a VIN or a license plate, asks about a specific car's specs, trim, photos, recalls, value, payments, interest rate, taxes and fees, or cost of ownership, asks about manufacturer incentives or a dealer, or wants to find cars for sale by make, model, year, price, mileage, state, or ZIP code.
 ---
 
 # Vehicle data with Auto.dev
@@ -21,10 +21,13 @@ instead of guessing specs, prices, or recall status from memory.
 | Monthly payment estimate | `auto_payments` | Growth |
 | Interest rate estimate | `auto_apr` | Growth |
 | Total cost of ownership | `auto_tco` | Growth |
+| What a car is worth: retail, private-party, trade-in, wholesale | `auto_valuations` | Growth |
+| Find dealers, or details on one dealer | `auto_dealers` | Growth |
 | Everything about one VIN in one call | `fetch` | Free for listing, decode, and photos; Growth adds specs, recalls, and cost of ownership |
 | Recalls not yet repaired | `auto_open_recalls` | Scale |
 | License plate to VIN | `auto_plate` | Scale |
 | Taxes and fees estimate | `auto_taxes` | Scale |
+| Manufacturer rebates, dealer cash, and APR offers | `auto_incentives` | Scale |
 | Parameter names or response fields | `auto_docs` | All plans |
 
 If the user tells you their plan, skip tools it doesn't include. When you're unsure of a
@@ -46,6 +49,15 @@ calling the tool.
   year, make, and model from the VIN, so no decode call is needed first.
 - **Payments, taxes and fees**: `auto_payments` and `auto_taxes` need the VIN, a price, and a
   ZIP code. The tools refuse to run without them.
+- **Values**: `auto_valuations` needs only the VIN. Send the user's real `mileage`, `condition`
+  (Excellent, Clean, Average, or Rough), and `zip` when they give them; the answer says which
+  ones the values are at. If `prices` is null, the VIN matches several styles: show the `styles`
+  list and ask which one, then send `trim` or `style`.
+- **Incentives**: `auto_incentives` needs a ZIP code, and a VIN or a `make` (with an optional
+  `model` and `year`). Ask the user for the ZIP code.
+- **Dealers**: `auto_dealers` searches by `name`, `domain`, `zip` (with an optional `radius` in
+  miles), `state`, or `make`; at least one is required. Pass a dealer's `id` from a search to
+  read that one dealer. `limit` is 50 by default and 100 at most. Use `offset` for more.
 - **Money inputs**: ask the user for credit score, ZIP code, price, down payment, and trade-in
   rather than inventing them. Send only what the tool needs.
 - **License plates**: look up only plates the user gives you, one at a time, for a reason the
@@ -56,7 +68,7 @@ calling the tool.
 - For one vehicle, lead with year, make, model, and trim, then the facts the user asked for.
 - For listings, show a short table: year, make, model, trim, price, mileage, location, dealer.
   Summarize instead of pasting raw JSON.
-- Payments, interest rates, taxes, and cost of ownership are estimates. Say so, and don't
+- Payments, interest rates, taxes, values, and cost of ownership are estimates. Say so, and don't
   present them as a loan offer or a final price.
 - For "tell me about this car", call `auto_decode` first, then only the other VIN tools the
   user's question needs, in parallel. `fetch` makes six calls at once, so use it when the user
