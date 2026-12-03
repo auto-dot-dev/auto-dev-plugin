@@ -21,7 +21,7 @@ instead of guessing specs, prices, or recall status from memory.
 | Monthly payment estimate | `auto_payments` | Growth |
 | Interest rate estimate | `auto_apr` | Growth |
 | Total cost of ownership | `auto_tco` | Growth |
-| What a car is worth: retail, private-party, trade-in, wholesale | `auto_valuations` | Growth |
+| What a car is worth: retail, private-party, trade-in, wholesale | `auto_values` | Growth |
 | Find dealers, or details on one dealer | `auto_dealers` | Growth |
 | Everything about one VIN in one call | `fetch` | Free for listing, decode, and photos; Growth adds specs, recalls, and cost of ownership |
 | Recalls not yet repaired | `auto_open_recalls` | Scale |
@@ -49,7 +49,7 @@ calling the tool.
   year, make, and model from the VIN, so no decode call is needed first.
 - **Payments, taxes and fees**: `auto_payments` and `auto_taxes` need the VIN, a price, and a
   ZIP code. The tools refuse to run without them.
-- **Values**: `auto_valuations` needs only the VIN. Send the user's real `mileage`, `condition`
+- **Values**: `auto_values` needs only the VIN. Send the user's real `mileage`, `condition`
   (Excellent, Clean, Average, or Rough), and `zip` when they give them; the answer says which
   ones the values are at. If `prices` is null, the VIN matches several styles: show the `styles`
   list and ask which one, then send `trim` or `style`.
