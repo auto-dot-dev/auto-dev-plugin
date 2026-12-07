@@ -45,10 +45,12 @@ calling the tool.
   by default and 40 at most. Use `page` for more.
 - **Model names**: use the manufacturer's spelling, such as `CX-5`, `F-150`, `RAV4`, `Model 3`.
   If a listings search comes back empty, try the corrected spelling once and tell the user.
-- **Interest rates**: `auto_apr` needs the VIN, a ZIP code, and a credit score. It reads the
-  year, make, and model from the VIN, so no decode call is needed first.
+- **Interest rates**: `auto_apr` needs the VIN and a ZIP code. It returns typical rates at a
+  fixed 720 credit score, not a rate for the user. It takes no credit score, income, or debts:
+  don't ask for them. It reads the year, make, and model from the VIN.
 - **Payments, taxes and fees**: `auto_payments` and `auto_taxes` need the VIN, a price, and a
-  ZIP code. The tools refuse to run without them.
+  ZIP code. The tools refuse to run without them. `auto_payments` uses a typical rate for a 750
+  credit score unless the user gives an `interestRate`.
 - **Values**: `auto_values` needs only the VIN. Send the user's real `mileage`, `condition`
   (Excellent, Clean, Average, or Rough), and `zip` when they give them; the answer says which
   ones the values are at. If `prices` is null, the VIN matches several styles: show the `styles`
@@ -58,8 +60,8 @@ calling the tool.
 - **Dealers**: `auto_dealers` searches by `name`, `domain`, `zip` (with an optional `radius` in
   miles), `state`, or `make`; at least one is required. Pass a dealer's `id` from a search to
   read that one dealer. `limit` is 50 by default and 100 at most. Use `offset` for more.
-- **Money inputs**: ask the user for credit score, ZIP code, price, down payment, and trade-in
-  rather than inventing them. Send only what the tool needs.
+- **Money inputs**: ask the user for ZIP code, price, down payment, trade-in, and interest rate
+  rather than inventing them. Never ask for a credit score, income, or debts. Send only what the tool needs.
 - **License plates**: look up only plates the user gives you, one at a time, for a reason the
   user states. Never run plate lookups in bulk.
 
@@ -70,6 +72,9 @@ calling the tool.
   Summarize instead of pasting raw JSON.
 - Payments, interest rates, taxes, values, and cost of ownership are estimates. Say so, and don't
   present them as a loan offer or a final price.
+- Payments and interest rates are general figures, not professional financial advice. Say so.
+  Never tell the user what rate or loan they qualify for, or whether they would be approved;
+  point them to a lender for that.
 - For "tell me about this car", call `auto_decode` first, then only the other VIN tools the
   user's question needs, in parallel. `fetch` makes six calls at once, so use it when the user
   wants the full picture, not for one fact.

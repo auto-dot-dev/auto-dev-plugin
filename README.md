@@ -30,10 +30,16 @@ Free plan's 1,000 included calls, or is billed at your plan's per-call data rate
 Scale. One "everything about this car" request can make several calls. See
 [pricing](https://www.auto.dev/pricing).
 
+## Not financial advice
+
+Payment and interest-rate figures are general estimates at a typical rate. They are not
+professional financial advice, a loan offer, or a rate for you. No tool takes your credit
+score, income, or debts, and none says whether you qualify for a loan. Ask a lender for that.
+
 ## Data
 
 When Claude calls a tool, the plugin sends that tool's inputs, such as a VIN, search filters,
-a ZIP code, a credit score, or a license plate you provide, to Auto.dev
+a ZIP code, a price, or a license plate you provide, to Auto.dev
 through `mcp.auto.dev`. Auto.dev logs each request for billing and usage reporting. The plugin
 itself stores nothing and sends nothing anywhere else. Read the
 [privacy policy](https://www.auto.dev/privacy).
