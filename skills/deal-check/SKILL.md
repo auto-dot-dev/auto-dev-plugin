@@ -61,7 +61,7 @@ No way to run code? Take the median price of the same-trim cars nearest in milea
   sits above local asking prices. Check that `vehicle.style` in the answer is the car's real trim: when it's another, send `style`,
   and if that fails leave the value out. Lead with the listings and never call that difference a saving.
 - **What will it really cost?** Ask for the dealer's doc fee and any trade-in, and pass them to `auto_taxes` as `docFee` and
-  `tradeIn`. Out the door = price + doc fee + `totalTaxesAndFees`, which leaves the doc fee out. No doc fee? Send `docFee: "0"`, or the tool assumes $200, and give the total before it: they run from under
+  `tradeIn`. Add `dealType`: `"finance"` for a loan, or `"lease"` with `residual`, `rate` and `months`, where `price` is the capitalized cost. Out the door = price + doc fee + `totalTaxesAndFees`, which leaves the doc fee out. No doc fee? Send `docFee: "0"`, or the tool assumes $200, and give the total before it: they run from under
   $100 to about $1,000. `auto_payments`: give `loanMonthlyPaymentWithTaxes` with the rate, term and down payment, and say
   that rate is typical for a 750 credit score. Use their own quoted rate when they have one. To change the down payment, term or rate,
   or to test a payment a dealer quoted, don't look it up again: `python3 scripts/loan.py --help` shows how.

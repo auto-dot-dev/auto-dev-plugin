@@ -44,7 +44,7 @@ python3 scripts/loan.py --price 31800 --taxes-fees 2240 --doc-fee 350 --addons 9
 ```
 
 Use the lender's limits. Don't supply your own; say the limit wasn't given. Compare taxes and fees with `auto_taxes` at the buyer's
-registration ZIP code, sending the contract's `price`, `docFee` and `tradeIn`; its total leaves the doc fee out. If they differ, see whether leaving out the
+registration ZIP code, sending the contract's `price`, `docFee`, `tradeIn` and `dealType` (`"finance"` for a loan); its total leaves the doc fee out. If they differ, see whether leaving out the
 trade-in credit, or counting the doc fee on both lines, explains it. Then give the first status that fits, and list what falls under the others:
 
 | Status | When |

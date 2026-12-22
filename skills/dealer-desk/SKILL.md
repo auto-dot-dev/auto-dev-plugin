@@ -96,6 +96,7 @@ can offer to buy. They make the call.
 **Write the description.** Read `references/vehicle-ads.md` first.
 
 **Desk a payment.** `auto_payments` or `auto_taxes` once with the buyer's registration ZIP code, `docFee`, `tradeIn` and `downPayment`.
+On `auto_taxes` add `dealType`: `"finance"`, or `"lease"` with `residual`, `rate` and `months`.
 Then change terms without more lookups:
 
 ```
