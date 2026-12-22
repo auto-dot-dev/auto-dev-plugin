@@ -1,0 +1,11 @@
+interface:
+  display_name: "Lender desk"
+  short_description: "Collateral and deal checks"
+  default_prompt: "Check the numbers on this loan contract and tell me what doesn't add up."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "auto-dev"
+      description: "Auto.dev vehicle data"
+      transport: "streamable_http"
+      url: "https://mcp.auto.dev/mcp"

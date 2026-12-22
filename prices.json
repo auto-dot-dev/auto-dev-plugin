@@ -1,0 +1,67 @@
+{
+  "checked": "2026-12-22",
+  "source": "https://www.auto.dev/pricing, matched against the live Stripe usage prices",
+  "usd_per_call": {
+    "decode": {
+      "growth": 0.0025,
+      "scale": 0.0015
+    },
+    "listings": {
+      "growth": 0.0015,
+      "scale": 0.001
+    },
+    "photos": {
+      "growth": 0.0009,
+      "scale": 0.0007
+    },
+    "specs": {
+      "growth": 0.0015,
+      "scale": 0.001
+    },
+    "build": {
+      "growth": 0.1,
+      "scale": 0.08
+    },
+    "dealers": {
+      "growth": 0.0015,
+      "scale": 0.001
+    },
+    "values": {
+      "growth": 0.07,
+      "scale": 0.05
+    },
+    "apr": {
+      "growth": 0.005,
+      "scale": 0.004
+    },
+    "payments": {
+      "growth": 0.005,
+      "scale": 0.004
+    },
+    "recalls": {
+      "growth": 0.01,
+      "scale": 0.007
+    },
+    "tco": {
+      "growth": 0.06,
+      "scale": 0.04
+    },
+    "plate": {
+      "scale": 0.055
+    },
+    "incentives": {
+      "scale": 0.2
+    },
+    "openrecalls": {
+      "scale": 0.06
+    },
+    "taxes": {
+      "scale": 0.005
+    }
+  },
+  "plans_usd_per_month": {
+    "growth": 299,
+    "scale": 599,
+    "trial_once": 1
+  }
+}

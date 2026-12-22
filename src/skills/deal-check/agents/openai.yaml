@@ -1,0 +1,11 @@
+interface:
+  display_name: "Deal Check"
+  short_description: "Is this used-car price fair?"
+  default_prompt: "Is this used car priced fairly? I have the VIN, the asking price and my ZIP code."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "auto-dev"
+      description: "Auto.dev vehicle data"
+      transport: "streamable_http"
+      url: "https://mcp.auto.dev/mcp"

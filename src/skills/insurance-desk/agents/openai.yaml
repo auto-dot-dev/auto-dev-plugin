@@ -1,0 +1,11 @@
+interface:
+  display_name: "Insurance desk"
+  short_description: "Comparable cars for a claim"
+  default_prompt: "Find comparable cars for a total loss claim. I have the VIN, the mileage and the ZIP code."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "auto-dev"
+      description: "Auto.dev vehicle data"
+      transport: "streamable_http"
+      url: "https://mcp.auto.dev/mcp"

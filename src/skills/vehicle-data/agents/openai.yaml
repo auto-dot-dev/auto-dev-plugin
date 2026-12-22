@@ -1,0 +1,11 @@
+interface:
+  display_name: "Vehicle lookup"
+  short_description: "Facts on any VIN, plate or dealer"
+  default_prompt: "Decode this VIN and tell me about the car."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "auto-dev"
+      description: "Auto.dev vehicle data"
+      transport: "streamable_http"
+      url: "https://mcp.auto.dev/mcp"

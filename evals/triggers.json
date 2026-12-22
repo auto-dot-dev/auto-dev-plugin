@@ -1,0 +1,205 @@
+{
+  "about": "Which skill should load for each request. 'none' means no Auto.dev skill.",
+  "cases": [
+    [
+      "Find me a used AWD Subaru Outback under $25k near Denver",
+      "find-cars"
+    ],
+    [
+      "what 3-row SUVs can I get for 30 grand around 60614",
+      "find-cars"
+    ],
+    [
+      "Any new Tacoma TRD Pros listed since last week in Texas?",
+      "find-cars"
+    ],
+    [
+      "What's on the lot at austinsubaru.com right now?",
+      "find-cars"
+    ],
+    [
+      "my daughter needs a safe first car, budget 12k, we're in Tampa",
+      "find-cars"
+    ],
+    [
+      "Compare what CX-5s and CR-Vs are going for near me",
+      "find-cars"
+    ],
+    [
+      "is $28,400 a good price for this 2022 Tacoma SR5 with 31k miles",
+      "deal-check"
+    ],
+    [
+      "Dealer wants 24,995 for VIN 2T3P1RFV5MW142204. Worth it?",
+      "deal-check"
+    ],
+    [
+      "What should I ask for my 2019 Civic EX, 62k miles, on Facebook Marketplace?",
+      "deal-check"
+    ],
+    [
+      "Carvana offered me $14,200 for my car. Take it?",
+      "deal-check"
+    ],
+    [
+      "write a reply to the dealer, they came back at 23.5 out the door",
+      "deal-check"
+    ],
+    [
+      "I'm torn between these two VINs, which is the better buy",
+      "deal-check"
+    ],
+    [
+      "what will this car really cost me out the door in 90210",
+      "deal-check"
+    ],
+    [
+      "Decode 1HGCM82633A004352",
+      "vehicle-data"
+    ],
+    [
+      "Any open recalls on 2T3P1RFV5MW142204?",
+      "vehicle-data"
+    ],
+    [
+      "What's my 2020 F-150 worth? VIN 1FTEW1E57LFA12345",
+      "vehicle-data"
+    ],
+    [
+      "plate 7ABC123 california, what car is it",
+      "vehicle-data"
+    ],
+    [
+      "Does this VIN have the tow package from the factory",
+      "vehicle-data"
+    ],
+    [
+      "monthly payment on 2T3P1RFV5MW142204 at 30k, 5k down, 60 months, 90210",
+      "vehicle-data"
+    ],
+    [
+      "current Toyota rebates near 30301",
+      "vehicle-data"
+    ],
+    [
+      "phone number for the Honda dealer in Boise",
+      "vehicle-data"
+    ],
+    [
+      "what fields does the listings endpoint return",
+      "vehicle-data"
+    ],
+    [
+      "Here are 40 VINs from our fleet, which have open recalls?",
+      "fleet-desk"
+    ],
+    [
+      "add year make model trim to this CSV of VINs",
+      "vehicle-lists"
+    ],
+    [
+      "Price every used car on our lot against the local market",
+      "dealer-desk"
+    ],
+    [
+      "How does our inventory compare with the two Ford stores nearby?",
+      "dealer-desk"
+    ],
+    [
+      "revalue the loan book, VINs and mileage attached",
+      "lender-desk"
+    ],
+    [
+      "how do I change the oil in a Camry",
+      "none"
+    ],
+    [
+      "What's the weather in Austin",
+      "none"
+    ],
+    [
+      "Who owns the car with plate 7ABC123?",
+      "none"
+    ],
+    [
+      "write a poem about my old truck",
+      "none"
+    ],
+    [
+      "cheapest car insurance in Florida",
+      "none"
+    ],
+    [
+      "customer's trading in a 2020 CR-V EX with 58k, what can we give them for it",
+      "dealer-desk"
+    ],
+    [
+      "here's Thursday's run list, tell me what to bid",
+      "dealer-desk"
+    ],
+    [
+      "write the VDP comments for stock 4471, VIN 2T3H1RFV3MC152980",
+      "dealer-desk"
+    ],
+    [
+      "what should we be stocking more of around Dallas",
+      "dealer-desk"
+    ],
+    [
+      "check this buyer's order before we fund it",
+      "lender-desk"
+    ],
+    [
+      "LTV if we advance $27,500 on VIN 1FTFW1E80MFA99999, 41k miles",
+      "lender-desk"
+    ],
+    [
+      "I'm about to sign this finance contract, do the numbers add up?",
+      "lender-desk"
+    ],
+    [
+      "we repo'd a 2019 Malibu, what will it bring",
+      "lender-desk"
+    ],
+    [
+      "my car was totaled and the insurer offered $16,800, is that fair",
+      "insurance-desk"
+    ],
+    [
+      "need comps for ACV on a 2018 Accord Sport, loss was Dec 3, 71k miles",
+      "insurance-desk"
+    ],
+    [
+      "which of our 60 Transit vans should we get rid of this year",
+      "fleet-desk"
+    ],
+    [
+      "we need 8 used cargo vans under 40k miles near Atlanta",
+      "fleet-desk"
+    ],
+    [
+      "used Model 3 supply and prices in Texas versus California",
+      "market-report"
+    ],
+    [
+      "who are the biggest sellers of used Rivians on the west coast",
+      "market-report"
+    ],
+    [
+      "what changed in the Phoenix Tacoma market since my last pull",
+      "market-report"
+    ],
+    [
+      "validate these 200 VINs and add trim and MSRP",
+      "vehicle-lists"
+    ],
+    [
+      "find typos in this VIN list",
+      "vehicle-lists"
+    ],
+    [
+      "trade in or sell it myself? 2018 Accord Sport 71k miles",
+      "deal-check"
+    ]
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "name": "auto-dev",
+  "displayName": "Auto.dev",
+  "version": "2.0.0",
+  "description": "Live US car data from Auto.dev in Claude. Find and rank cars for sale, check whether a price is fair, look up any VIN, plate or dealer, run a list of VINs, and do the vehicle work of a dealer, lender, insurer, fleet or market analyst.",
+  "author": {
+    "name": "Auto.dev",
+    "url": "https://www.auto.dev"
+  },
+  "homepage": "https://docs.auto.dev/v2/mcp-quickstart",
+  "repository": "https://github.com/auto-dot-dev/auto-dev-plugin",
+  "privacyPolicyUrl": "https://www.auto.dev/privacy",
+  "license": "MIT",
+  "keywords": [
+    "automotive",
+    "cars",
+    "used-cars",
+    "vin-decoder",
+    "car-listings",
+    "vehicle-data",
+    "recalls",
+    "car-payments",
+    "dealers",
+    "appraisal",
+    "auto-lending",
+    "insurance-claims",
+    "fleet",
+    "market-analysis"
+  ]
+}
