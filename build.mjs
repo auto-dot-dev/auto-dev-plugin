@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Builds both plugins from src/ and fails on anything that would drift, mislead or be refused at submission.
-// Claude installs this repo as the plugin, so its build is written to the repo root and committed. ChatGPT takes a ZIP, so its build stays in dist/.
+// CI copies the Claude build to the release branch, which the directory reads, so it is written to the repo root and committed. ChatGPT takes a ZIP, so its build stays in dist/.
 // node build.mjs           build the Claude plugin into the repo root and the ChatGPT plugin into dist/chatgpt-plugin
 // node build.mjs --zip     also write dist/auto-dev-openai-plugin.zip, the file to upload to OpenAI
 // node build.mjs --live    also compare prices.json with https://www.auto.dev/pricing
@@ -107,7 +107,7 @@ const claude = build('claude', root)
 build('chatgpt', join(dist, 'chatgpt-plugin'))
 
 const walk = (d) => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]))
-// Everything committed here reaches Claude users, src/ and evals/ too.
+// The repo is public, and a large file in the build output is held for review.
 const shipped = readdirSync(root).filter((f) => !['.git', 'dist', 'node_modules'].includes(f)).flatMap((f) => (statSync(join(root, f)).isDirectory() ? walk(join(root, f)) : [join(root, f)]))
 for (const f of shipped) check(/\.(png|woff2?)$/.test(f) || statSync(f).size < 256 * 1024, `${f} is over 256 KiB; Anthropic holds it for review`)
 const manifests = [JSON.parse(readFileSync(join(root, '.claude-plugin/plugin.json'), 'utf8')), JSON.parse(readFileSync(join(dist, 'chatgpt-plugin/plugin.json'), 'utf8'))]

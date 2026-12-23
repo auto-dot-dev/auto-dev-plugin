@@ -4,7 +4,7 @@ Nine skills written once in `src/skills`, built into a Claude plugin and a ChatG
 the one a request needs is loaded. Another, for developers who write code against the API, is its own repo, `drivly/auto-dev-skill`.
 It installs on its own, so people asking about cars never load API docs.
 
-Claude installs this repo as the plugin. So `skills/`, `.claude-plugin/`, `.mcp.json`, `LICENSE` and the root `README.md` are build
+The Claude directory reads the `release` branch, which CI fills from `main` with the build output alone. So `skills/`, `.claude-plugin/`, `.mcp.json`, `LICENSE` and the root `README.md` are build
 output: edit `src/` and rebuild, never those. CI fails a pull request whose committed output doesn't match a fresh build.
 
 | Skill | Job |

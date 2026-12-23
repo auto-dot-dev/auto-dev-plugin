@@ -16,3 +16,27 @@ jobs:
       - run: node build.mjs
       # The committed plugin is what Claude installs; it must be what src/ builds.
       - run: git add -A && git diff --cached --exit-code
+  # The Claude directory reads the `release` branch: the built plugin and nothing else.
+  # It refuses a tree that holds src/, evals/, build.mjs or AGENTS.md.
+  release:
+    if: github.event_name == 'push'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          export GIT_INDEX_FILE="$RUNNER_TEMP/release.index"
+          git read-tree --empty
+          git ls-tree -r HEAD -- .claude-plugin .mcp.json LICENSE README.md skills | git update-index --index-info
+          tree=$(git write-tree)
+          parent=$(git ls-remote origin refs/heads/release | cut -f1)
+          if [ -n "$parent" ]; then
+            git fetch --depth=1 origin "$parent"
+            [ "$(git rev-parse "$parent^{tree}")" = "$tree" ] && { echo "release already holds this build"; exit 0; }
+          fi
+          version=$(node -p "require('./.claude-plugin/plugin.json').version")
+          commit=$(git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit-tree "$tree" ${parent:+-p "$parent"} -m "$version, built from ${GITHUB_SHA::7}")
+          git push origin "$commit:refs/heads/release"
