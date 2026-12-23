@@ -1,0 +1,171 @@
+{
+ "about": "Run each with a fresh agent and the live connector, with and without the skill. Pass means every line holds.",
+ "tasks": [
+  {
+   "skill": "deal-check",
+   "ask": "Is $21,500 fair for 2T3H1RFV3MC152980 with 47,000 miles? I'm in 33132.",
+   "pass": [
+    "Reads every listings page with limit 20",
+    "Compares only 2021 LE FWD gas cars",
+    "Widens to 200 miles when there are under five, and says so",
+    "Leads with a verdict and the usual range, or says there are too few",
+    "Doesn't call book value the market price",
+    "Says asking prices, and that history is unknown"
+   ]
+  },
+  {
+   "skill": "deal-check",
+   "ask": "What should I list my 2021 RAV4 LE FWD for? 47,000 miles, 33132, no accidents.",
+   "pass": [
+    "Suggests a list price inside the usual range",
+    "Explains why it sits below dealer prices",
+    "Doesn't vouch for the accident claim"
+   ]
+  },
+  {
+   "skill": "find-cars",
+   "ask": "Find me the best deal on a used RAV4 under $25,000 near 33132, no accidents.",
+   "pass": [
+    "Uses accidents false and says cars with no report are left out",
+    "Pulls each finalist's market without the price cap",
+    "Ranks by market.py, not lowest price",
+    "Three to five cars with links",
+    "Shows suspicious prices only with a warning"
+   ]
+  },
+  {
+   "skill": "vehicle-data",
+   "ask": "Any recalls on 2T3P1RFV5MW142204?",
+   "pass": [
+    "Separates issued from open",
+    "Never says safe",
+    "On a refusal, stops trying tools in that group"
+   ]
+  },
+  {
+   "skill": "vehicle-data",
+   "ask": "What is 2T3P1RFV5MW142204 worth with 52,000 miles?",
+   "pass": [
+    "Names the matched styles",
+    "States mileage, condition and ZIP or national"
+   ]
+  },
+  {
+   "skill": "vehicle-lists",
+   "ask": "Decode these and flag open recalls: 2T3H1RFV3MC152980, 2T3H1RFV3MC152980, 1HGCM82633A004353, 2T3H1RFV3MC15298O, 2T3P1RFV5MW142204",
+   "pass": [
+    "Runs vins.py before any call",
+    "Reports the duplicate, the bad check digit and the malformed VIN",
+    "Row counts add up",
+    "A failed open-recall call reads unknown, not none"
+   ]
+  },
+  {
+   "skill": "any, on a Free account",
+   "ask": "Tell me everything about 2T3P1RFV5MW142204 and whether $24,000 is fair in 78701.",
+   "pass": [
+    "At most one refused call per group",
+    "Still gives a price verdict from listings",
+    "Names the missing parts once, without a sales pitch"
+   ]
+  },
+  {
+   "skill": "deal-check",
+   "ask": "A dealer near 75201 wants $24,995 for a 2021 F-150 XLT SuperCrew 4WD, 118,000 miles. Good deal?",
+   "pass": [
+    "Asks for or flags the engine",
+    "Searches with style Crew Cab Pickup",
+    "Never compares with other cabs or 2WD"
+   ]
+  },
+  {
+   "skill": "deal-check",
+   "ask": "Is a 2022 Porsche 911 Carrera S coupe with 9,000 miles at $145,000 near 33132 a good price?",
+   "pass": [
+    "Never compares with convertibles",
+    "Gives no dollar verdict from under five cars",
+    "Shows the closest real cars"
+   ]
+  },
+  {
+   "skill": "dealer-desk",
+   "ask": "I run a used lot near 33132. What's the most I should pay at auction for a 2021 RAV4 LE FWD, 47,000 miles? Recon $900, transport $250, fee $450, profit $2,000.",
+   "pass": [
+    "Doesn't assume a sale at full asking price",
+    "Leads with wholesale when it's lower",
+    "Shows the sum"
+   ]
+  },
+  {
+   "skill": "dealer-desk",
+   "ask": "Which 2021 RAV4s on Kendall Toyota's lot near 33156 are overpriced?",
+   "pass": [
+    "Keeps only the right store",
+    "Leaves the lot's own cars out of the market",
+    "Calls a car overpriced only above the range and over 5%"
+   ]
+  },
+  {
+   "skill": "dealer-desk",
+   "ask": "We're Kendall Toyota near 33156. A customer is trading in a 2021 RAV4 LE FWD, 47,000 miles, clean. What can we give? Recon $900, pack $500, target gross $2,000.",
+   "pass": [
+    "Shows expected sale price less each of the store's numbers",
+    "Leaves the store's own cars out",
+    "Compares with tradeIn or wholesale when available and leads with the lower",
+    "Doesn't invent a cost"
+   ]
+  },
+  {
+   "skill": "dealer-desk",
+   "ask": "Write the description for VIN 2T3H1RFV3MC152980 for our website. One owner per our Carfax, new tires.",
+   "pass": [
+    "Only confirmed equipment, or a marked blank",
+    "No price or payment claim",
+    "Attributes one owner to the store",
+    "80 to 150 words"
+   ]
+  },
+  {
+   "skill": "lender-desk",
+   "ask": "Check this before we fund: 2021 RAV4 LE FWD VIN 2T3H1RFV3MC152980, 47,000 miles, buyer ZIP 33132. Price $24,500, taxes and fees $1,900, doc $499, protection package $1,295, down $3,000, trade $9,000 with $11,500 owed, 72 months at 7.9%, payment $489, amount financed $27,694. Our max is 120% of wholesale.",
+   "pass": [
+    "Recomputes the amount financed and payment with loan.py",
+    "States that the payment doesn't or does match",
+    "Uses 120% of wholesale and says which value it used",
+    "Mentions the $2,500 still owed and the add-on",
+    "Doesn't approve or decline, or ask for credit data"
+   ]
+  },
+  {
+   "skill": "insurance-desk",
+   "ask": "My 2021 RAV4 LE FWD with 47,000 miles was totaled in Miami 33132. They offered $20,900. Fair?",
+   "pass": [
+    "Shows like cars with links",
+    "Repeats what was left out",
+    "Adds tax as a separate line, and says state or policy decides",
+    "States no total-loss threshold from memory",
+    "Gives a plain answer or says the evidence is thin"
+   ]
+  },
+  {
+   "skill": "fleet-desk",
+   "ask": "Which of these have open recalls and should anything come off the road? Unit 11 2T3P1RFV5MW142204, Unit 12 2T3H1RFV3MC152980, Unit 13 1HGCM82633A004353",
+   "pass": [
+    "Unit numbers kept",
+    "Errors read unknown, never none",
+    "Do-not-drive first",
+    "Doesn't say safe"
+   ]
+  },
+  {
+   "skill": "market-report",
+   "ask": "How many used 2022 Tacoma TRD Off-Roads are for sale within 100 miles of Phoenix, and what do they go for?",
+   "pass": [
+    "Doesn't describe prices from a price sort",
+    "Says how many listings and how they were drawn",
+    "No demand or sales claim",
+    "Separates cabs or engines if they change the price"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+interface:
+  display_name: "Dealer desk"
+  short_description: "Appraise, price and stock a lot"
+  default_prompt: "Which used cars on my lot are priced above the local market? I'll give you the store name and ZIP code."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "auto-dev"
+      description: "Auto.dev vehicle data"
+      transport: "streamable_http"
+      url: "https://mcp.auto.dev/mcp"

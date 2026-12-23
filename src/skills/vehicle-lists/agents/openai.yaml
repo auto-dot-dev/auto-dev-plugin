@@ -1,0 +1,11 @@
+interface:
+  display_name: "Vehicle lists"
+  short_description: "Run a list of VINs"
+  default_prompt: "Decode my list of VINs and point out any typos."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "auto-dev"
+      description: "Auto.dev vehicle data"
+      transport: "streamable_http"
+      url: "https://mcp.auto.dev/mcp"

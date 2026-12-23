@@ -1,0 +1,11 @@
+interface:
+  display_name: "Market report"
+  short_description: "Supply and asking prices"
+  default_prompt: "How many used 2022 Tacomas are for sale near Phoenix, and at what prices?"
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "auto-dev"
+      description: "Auto.dev vehicle data"
+      transport: "streamable_http"
+      url: "https://mcp.auto.dev/mcp"
