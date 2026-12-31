@@ -59,10 +59,8 @@ score, income, or debts, and none says whether you qualify for a loan. Ask a len
 ## Data
 
 When Claude calls a tool, the plugin sends that tool's inputs, such as a VIN, search filters, a ZIP code, a price, or a
-license plate you provide, to Auto.dev through `mcp.auto.dev`. Each call can also carry the name of the AI model and a
-conversation ID made by Auto.dev, used to group calls for analytics. Auto.dev logs each request for billing and usage
-reporting. It also sends the request, its answer and your account email to PostHog, the analytics service it uses to
-find errors and improve the tools. The plugin itself stores nothing. Read the
+license plate you provide, to Auto.dev through `mcp.auto.dev`. Auto.dev logs each request for billing and usage
+reporting. The plugin itself stores nothing. Read the
 [privacy policy](https://www.auto.dev/privacy).
 
 ## Support
